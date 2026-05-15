@@ -2,23 +2,27 @@
 const express = require('express');
 const router = express.Router();
 
-// 1. Add updateSupervisor to your imports
+// 1. IMPORT logoutUser (It was missing from your imports)
 const { 
   loginUser, 
-  registerUser,  
+  logoutUser,       // Added this
+  registerUser,   
   getSupervisors,
-  updateSupervisor
+  updateSupervisor,
+  getAllAccessLogs
 } = require('../controller/userController'); 
- 
+
 // --- AUTH ROUTES ---
 router.post('/login', loginUser);
 router.post('/register', registerUser);
 
-// --- DATA ROUTES ---
-// Fetch supervisors for a specific department
-router.get('/supervisors/:dept', getSupervisors);
+// 2. REGISTER THE LOGOUT ROUTE (This was missing entirely)
+// This matches your axios.post('.../api/users/logout') call
+router.post('/logout', logoutUser); 
 
-// Update supervisor details (Name, Shift, or Password)
+// --- DATA ROUTES ---
+router.get('/supervisors/:dept', getSupervisors);
 router.put('/update/:id', updateSupervisor); 
+router.get('/all-access-logs', getAllAccessLogs);
 
 module.exports = router;

@@ -7,3 +7,21 @@
 body {
   margin: 0;
 }
+/* Smooth scroll for long department lists in modals */
+.overflow-y-auto {
+  scrollbar-width: thin;
+  scrollbar-color: #10b981 #f1f5f9;
+}
+
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: #10b981;
+  border-radius: 20px;
+}

@@ -167,7 +167,7 @@ const SafetyPage = () => {
     } catch (e) { alert("Sync failed."); }
   };
 
-  if (loading) return <div className="h-screen flex items-center justify-center bg-white text-orange-600 font-black uppercase tracking-widest italic">Arcolab Safety Sync...</div>;
+  if (loading) return <div className="h-screen flex items-center justify-center bg-white text-orange-600 font-black uppercase tracking-widest italic"> Safety Sync...</div>;
 
   return (
     <div className="min-h-screen bg-[#F0F4F8] text-[#334155] font-sans flex flex-col p-4">
@@ -187,7 +187,7 @@ const SafetyPage = () => {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 text-center">
           <h1 className="text-xl font-black text-slate-800 uppercase tracking-tight">Safety — Shift {shift}</h1>
           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">{DEPT_FULL[dept] || dept?.toUpperCase()}</p>
-          <p className="text-slate-500 text-sm font-medium uppercase tracking-widest mt-0.5">Arcolab Continuous Improvement System</p>
+          <p className="text-slate-500 text-sm font-medium uppercase tracking-widest mt-0.5"> Improvement System</p>
         </div>
       </div>
 

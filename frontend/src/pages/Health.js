@@ -113,13 +113,13 @@ const Health = () => {
       const updatedMonthArray = allMonthsData[currentMonthName].map(item =>
         item.date === selectedDay.date
           ? {
-              ...item,
-              status: formData.status,
-              keypoints: formData.keypoints,
-              attendance: attendancePct != null ? String(attendancePct) : '',
-              attendees: payload.attendees,
-              totalStrength: payload.totalStrength,
-            }
+            ...item,
+            status: formData.status,
+            keypoints: formData.keypoints,
+            attendance: attendancePct != null ? String(attendancePct) : '',
+            attendees: payload.attendees,
+            totalStrength: payload.totalStrength,
+          }
           : item
       );
       setAllMonthsData({ ...allMonthsData, [currentMonthName]: updatedMonthArray });
@@ -161,13 +161,12 @@ const Health = () => {
 
       {notification.show && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[999] animate-in slide-in-from-top-8 duration-500">
-          <div className={`flex items-center gap-4 px-6 py-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] backdrop-blur-xl border-t border-white/10 min-w-[320px] ${
-            notification.type === 'error'
+          <div className={`flex items-center gap-4 px-6 py-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] backdrop-blur-xl border-t border-white/10 min-w-[320px] ${notification.type === 'error'
             ? 'bg-slate-900/95 border-rose-500/50 text-rose-400'
             : 'bg-slate-900/95 border-emerald-500/50 text-emerald-400'
-          }`}>
+            }`}>
             <div className={`p-2 rounded-full ${notification.type === 'error' ? 'bg-rose-500/10' : 'bg-emerald-500/10'}`}>
-              {notification.type === 'error' ? <ShieldAlert size={24}/> : <CheckCircle2 size={24}/>}
+              {notification.type === 'error' ? <ShieldAlert size={24} /> : <CheckCircle2 size={24} />}
             </div>
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-50 mb-0.5">Security System</p>
@@ -194,9 +193,9 @@ const Health = () => {
           </div>
         </div>
         <div className="flex items-center bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 p-1.5 transition-all hover:shadow-2xl">
-          <button onClick={() => setCurrentMonthIndex(prev => (prev === 0 ? 11 : prev - 1))} className="p-2.5 hover:bg-slate-50 rounded-xl text-slate-400 hover:text-slate-900 transition-all"><ChevronLeft size={20}/></button>
+          <button onClick={() => setCurrentMonthIndex(prev => (prev === 0 ? 11 : prev - 1))} className="p-2.5 hover:bg-slate-50 rounded-xl text-slate-400 hover:text-slate-900 transition-all"><ChevronLeft size={20} /></button>
           <span className="px-10 font-black uppercase tracking-widest text-xs w-44 text-center">{currentMonthName}</span>
-          <button onClick={() => setCurrentMonthIndex(prev => (prev === 11 ? 0 : prev + 1))} className="p-2.5 hover:bg-slate-50 rounded-xl text-slate-400 hover:text-slate-900 transition-all"><ChevronRight size={20}/></button>
+          <button onClick={() => setCurrentMonthIndex(prev => (prev === 11 ? 0 : prev + 1))} className="p-2.5 hover:bg-slate-50 rounded-xl text-slate-400 hover:text-slate-900 transition-all"><ChevronRight size={20} /></button>
         </div>
       </header>
 
@@ -204,7 +203,7 @@ const Health = () => {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 text-center">
           <h1 className="text-xl font-black text-slate-800 uppercase tracking-tight">Health — Shift {shift}</h1>
           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">{DEPT_FULL[dept] || dept?.toUpperCase()}</p>
-          <p className="text-slate-500 text-sm font-medium uppercase tracking-widest mt-0.5">Arcolab Continuous Improvement System</p>
+          <p className="text-slate-500 text-sm font-medium uppercase tracking-widest mt-0.5"> Improvement System</p>
         </div>
       </div>
 
@@ -262,7 +261,7 @@ const Health = () => {
                 <h2 className="font-black uppercase tracking-widest text-xs text-slate-400">Data Transmission</h2>
                 <p className="text-2xl font-black text-slate-900">{selectedDay?.date} {currentMonthName}</p>
               </div>
-              <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 flex items-center justify-center bg-slate-50 rounded-full text-slate-400 hover:text-rose-500 transition-colors"><X size={20}/></button>
+              <button onClick={() => setIsModalOpen(false)} className="h-12 w-12 flex items-center justify-center bg-slate-50 rounded-full text-slate-400 hover:text-rose-500 transition-colors"><X size={20} /></button>
             </div>
 
             <div className="p-8 space-y-6">
@@ -272,11 +271,10 @@ const Health = () => {
                   <button
                     key={s}
                     onClick={() => setFormData({ ...formData, status: s })}
-                    className={`flex-1 py-3 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${
-                      formData.status === s
+                    className={`flex-1 py-3 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${formData.status === s
                       ? 'bg-slate-900 text-white shadow-lg'
                       : 'text-slate-400 hover:text-slate-600'
-                    }`}
+                      }`}
                   >
                     {s.replace('-', ' ')}
                   </button>
@@ -292,7 +290,7 @@ const Health = () => {
                         type="number" min="0" placeholder="0"
                         className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 pt-7 font-black text-xl outline-none focus:border-slate-900 transition-all"
                         value={formData.attendees}
-                        onChange={(e) => setFormData({...formData, attendees: e.target.value})}
+                        onChange={(e) => setFormData({ ...formData, attendees: e.target.value })}
                       />
                       <label className="absolute top-3 left-4 text-[9px] font-black uppercase text-slate-400 tracking-[0.15em]">Attendees</label>
                     </div>
@@ -301,7 +299,7 @@ const Health = () => {
                         type="number" min="0" placeholder="0"
                         className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 pt-7 font-black text-xl outline-none focus:border-slate-900 transition-all"
                         value={formData.totalStrength}
-                        onChange={(e) => setFormData({...formData, totalStrength: e.target.value})}
+                        onChange={(e) => setFormData({ ...formData, totalStrength: e.target.value })}
                       />
                       <label className="absolute top-3 left-4 text-[9px] font-black uppercase text-slate-400 tracking-[0.15em]">Total Strength</label>
                     </div>
@@ -320,7 +318,7 @@ const Health = () => {
                       placeholder="Input findings..."
                       className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 pt-7 h-32 font-bold text-sm outline-none focus:border-slate-900 transition-all resize-none"
                       value={formData.keypoints}
-                      onChange={(e) => setFormData({...formData, keypoints: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, keypoints: e.target.value })}
                     />
                     <label className="absolute top-3 left-4 text-[9px] font-black uppercase text-slate-400 tracking-[0.2em]">Observations</label>
                   </div>
@@ -335,7 +333,7 @@ const Health = () => {
                       placeholder="Reason for no meeting..."
                       className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 pt-7 h-28 font-bold text-sm outline-none focus:border-slate-900 transition-all resize-none"
                       value={formData.keypoints}
-                      onChange={(e) => setFormData({...formData, keypoints: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, keypoints: e.target.value })}
                     />
                     <label className="absolute top-3 left-4 text-[9px] font-black uppercase text-slate-400 tracking-[0.2em]">Notes</label>
                   </div>
@@ -345,13 +343,12 @@ const Health = () => {
               <button
                 onClick={handleSave}
                 disabled={isFormInvalid}
-                className={`w-full font-black py-5 rounded-[1.5rem] uppercase tracking-[0.2em] text-xs transition-all flex items-center justify-center gap-3 ${
-                  isFormInvalid
+                className={`w-full font-black py-5 rounded-[1.5rem] uppercase tracking-[0.2em] text-xs transition-all flex items-center justify-center gap-3 ${isFormInvalid
                   ? 'bg-slate-100 text-slate-300'
                   : 'bg-slate-900 text-white shadow-2xl shadow-slate-300 hover:bg-black hover:-translate-y-1'
-                }`}
+                  }`}
               >
-                <Save size={16}/> {isFormInvalid ? "Incomplete Data" : "Secure Entry"}
+                <Save size={16} /> {isFormInvalid ? "Incomplete Data" : "Secure Entry"}
               </button>
             </div>
           </div>
